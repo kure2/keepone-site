@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <title>留一张 KeepOne — 100% 本机离线 iPhone 相册整理与视频压缩</title>
+  <meta name="description" content="留一张 (KeepOne) 是一款 100% 在 iPhone 本机离线运行的照片清理、重复照挑最佳、视频无损感压缩、离线找图与往年今日回忆工具。" />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --accent: #145946;
+      --accent-dark: #0D3F31;
+      --amber: #E08C38;
+      --text: #1E2522;
+      --muted: #646E6A;
+      --border: rgba(20, 89, 70, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "SF Pro Display", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+    header {
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--accent); text-decoration: none; }
+    .brand-dot { width: 12px; height: 12px; border-radius: 4px; background: linear-gradient(135deg, var(--accent), var(--amber)); }
+    nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a:hover { color: var(--accent); }
+    .lang-switch { display: inline-flex; gap: 4px; background: rgba(20,89,70,0.08); padding: 3px; border-radius: 999px; }
+    .lang-switch button {
+      border: 0; background: transparent; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--accent); color: #fff; }
+    .hero { padding: 64px 0 44px; text-align: center; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(20, 89, 70, 0.1); color: var(--accent);
+      font-size: 13px; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .subtitle { max-width: 640px; margin: 0 auto 28px; color: var(--muted); font-size: 17px; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block; padding: 14px 28px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff; text-decoration: none; font-weight: 600; font-size: 16px;
+      box-shadow: 0 10px 24px rgba(20, 89, 70, 0.22);
+    }
+    .btn-secondary {
+      display: inline-block; padding: 14px 22px; border-radius: 14px;
+      background: var(--surface); color: var(--text); text-decoration: none;
+      font-weight: 600; font-size: 15px; border: 1px solid var(--border);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; padding: 24px 0 56px; }
+    .card {
+      background: var(--surface); border-radius: 20px; padding: 24px;
+      border: 1px solid rgba(0,0,0,0.04); box-shadow: 0 4px 18px rgba(0,0,0,0.03);
+    }
+    .card h3 { font-size: 17px; margin-bottom: 8px; color: var(--accent-dark); }
+    .card p { font-size: 14.5px; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 44px;
+      font-size: 13px; color: var(--muted); text-align: center;
+    }
+    footer .links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+    .icp { font-size: 12px; opacity: 0.78; margin-top: 8px; }
+    [data-lang] { display: none; }
+    body.lang-zh [data-lang="zh"] { display: block; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-ja [data-lang="ja"] { display: block; }
+    span[data-lang], a[data-lang] { display: none; }
+    body.lang-zh span[data-lang="zh"], body.lang-zh a[data-lang="zh"] { display: inline; }
+    body.lang-en span[data-lang="en"], body.lang-en a[data-lang="en"] { display: inline; }
+    body.lang-ja span[data-lang="ja"], body.lang-ja a[data-lang="ja"] { display: inline; }
+  </style>
+</head>
+<body class="lang-zh">
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">
+        <span class="brand-dot"></span>
+        <span data-lang="zh">留一张 KeepOne</span>
+        <span data-lang="en">KeepOne</span>
+        <span data-lang="ja">KeepOne</span>
+      </a>
+      <nav>
+        <a href="privacy.html">
+          <span data-lang="zh">隐私政策</span>
+          <span data-lang="en">Privacy Policy</span>
+          <span data-lang="ja">プライバシーポリシー</span>
+        </a>
+        <a href="support.html">
+          <span data-lang="zh">技术支持</span>
+          <span data-lang="en">Support</span>
+          <span data-lang="ja">サポート</span>
+        </a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">
+          <span data-lang="zh">使用条款 (EULA)</span>
+          <span data-lang="en">Terms (EULA)</span>
+          <span data-lang="ja">利用規約</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button onclick="setLang('zh')" id="btn-zh" class="active">中文</button>
+          <button onclick="setLang('en')" id="btn-en">EN</button>
+          <button onclick="setLang('ja')" id="btn-ja">日本語</button>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill">
+        <span data-lang="zh">100% iPhone 本机离线 · 零云端上传 · 无广告</span>
+        <span data-lang="en">100% On-Device iPhone App · Zero Cloud Uploads · No Ads</span>
+        <span data-lang="ja">100% iPhone端末内処理 · クラウド送信ゼロ · 広告なし</span>
+      </div>
+      <h1 data-lang="zh">留一张，让相册重回秩序</h1>
+      <h1 data-lang="en">KeepOne — Keep What Matters</h1>
+      <h1 data-lang="ja">KeepOne — 大切な1枚だけを残す</h1>
+
+      <p class="subtitle" data-lang="zh">智能挑出连拍中最清晰的一张、大视频硬件瘦身同屏对比、100% 本机离线找图与截屏搜索、往年今日 4×2 桌面小组件与敏感证件隐私保护。</p>
+      <p class="subtitle" data-lang="en">Keep the sharpest frame from burst shots, compress huge 4K videos side-by-side, search photos & screenshots offline on Neural Engine, and relive On This Day memories with a 4×2 Home Screen widget.</p>
+      <p class="subtitle" data-lang="ja">重複写真からベストな1枚を提案、大容量動画の同時画質比較圧縮、端末内オフライン検索、「過去の今日」4×2ウィジェット、機密写真保護までiPhone内で完結。</p>
+
+      <div class="cta-row">
+        <!-- 上架审核通过后将此处 #appstore 替换为你的 App Store 链接 -->
+        <a class="btn-primary" href="#appstore">
+          <span data-lang="zh">前往 App Store 下载</span>
+          <span data-lang="en">Download on App Store</span>
+          <span data-lang="ja">App Storeでダウンロード</span>
+        </a>
+        <a class="btn-secondary" href="privacy.html">
+          <span data-lang="zh">查看隐私承诺</span>
+          <span data-lang="en">Read Privacy Promise</span>
+          <span data-lang="ja">プライバシー保護を見る</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3 data-lang="zh">连拍去重 · 智能挑最佳</h3>
+        <h3 data-lang="en">Smart Duplicate Cleanup</h3>
+        <h3 data-lang="ja">重複・連写のベスト自動提案</h3>
+        <p data-lang="zh">本机视觉分析自动聚合相似照片，综合分辨率与清晰度推荐保留最佳一张，误删可从系统最近删除恢复。</p>
+        <p data-lang="en">On-device vision clustering groups near-duplicates and recommends the sharpest photo automatically. Deleted items always go to Recently Deleted.</p>
+        <p data-lang="ja">端末内解析で似た写真をまとめ、最も鮮明な1枚を自動提案。削除した写真も「最近削除した項目」から復元可能です。</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="zh">大视频无损感硬件压缩</h3>
+        <h3 data-lang="en">Side-by-Side Video Compression</h3>
+        <h3 data-lang="ja">大容量動画の同時比較圧縮</h3>
+        <p data-lang="zh">自定义 HEVC 码率与分辨率后台转码，支持左右同屏同步播放对比原片与压缩画质，确认满意再清理原片。</p>
+        <p data-lang="en">Hardware HEVC compression in the background with synchronized side-by-side playback comparison before you delete the original.</p>
+        <p data-lang="ja">バックグラウンドでHEVC圧縮し、左右同時再生で画質を見比べてから安心して元動画を削除できます。</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="zh">本机离线找图 & 截屏 OCR</h3>
+        <h3 data-lang="en">Offline Search & Screenshot OCR</h3>
+        <h3 data-lang="ja">オフライン検索＆スクショ文字</h3>
+        <p data-lang="zh">自然语言组合筛选时间、体积、画面场景与截屏文字，并可选下载本地 CLIP 语义模型，全程数据不离设备。</p>
+        <p data-lang="en">Filter by date, size, Vision scenes, and screenshot text — plus optional local CoreML CLIP semantic search.</p>
+        <p data-lang="ja">日付・容量・シーン・スクショ文字で自然言語検索。ローカルCLIPモデルの追加にも対応しています。</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="zh">往年今日 4×2 桌面小组件</h3>
+        <h3 data-lang="en">4×2 On This Day Widget</h3>
+        <h3 data-lang="ja">「過去の今日」4×2ウィジェット</h3>
+        <p data-lang="zh">每天零点自动在主屏幕点亮往年今日回忆，严格尊重敏感照片隐藏设置，轻点直达回忆页。</p>
+        <p data-lang="en">Automatically refreshes at midnight with cherished photos from past years while strictly honoring your hidden sensitive photos.</p>
+        <p data-lang="ja">毎日0時に過去の今日の思い出をホーム画面に表示。機密写真の非表示設定も厳格に反映します。</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="zh">敏感证件保护 & 去 EXIF 分享</h3>
+        <h3 data-lang="en">ID Privacy Guard & EXIF Removal</h3>
+        <h3 data-lang="ja">機密保護＆EXIF削除共有</h3>
+        <p data-lang="zh">离线识别身份证、护照与银行卡并开启 Face ID 锁定；分享照片或视频前一键剥离定位与拍摄设备信息。</p>
+        <p data-lang="en">Offline OCR detects IDs and cards behind Face ID lock, and strips GPS & EXIF metadata cleanly before sharing.</p>
+        <p data-lang="ja">身分証やカードを端末内で検出してFace ID保護。共有前にGPS位置情報やEXIFを一括削除します。</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="zh">透明定价 · 支持买断</h3>
+        <h3 data-lang="en">Honest Pricing & Lifetime</h3>
+        <h3 data-lang="ja">誠実な料金・買い切り対応</h3>
+        <p data-lang="zh">核心整理永久免费；Pro 提供含 3 天免费试用的年度会员与一次性终身买断，拒绝周订阅暗黑套路。</p>
+        <p data-lang="en">Core cleanup stays free forever. Upgrade to Pro via Annual (3-day free trial) or One-Time Lifetime — zero dark patterns.</p>
+        <p data-lang="ja">基本機能はずっと無料。3日間無料体験付き年額プランと買い切りプランから安心して選べます。</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="links">
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy Policy</span><span data-lang="ja">プライバシーポリシー</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span><span data-lang="ja">サポート</span></a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener"><span data-lang="zh">使用条款 (Apple EULA)</span><span data-lang="en">Terms of Use (Apple EULA)</span><span data-lang="ja">利用規約 (Apple EULA)</span></a>
+        <a href="mailto:reindeer0826@gmail.com">reindeer0826@gmail.com</a>
+      </div>
+      <p>© 2026 KeepOne (留一张). All rights reserved.</p>
+      <!-- 完成中国大陆 ICP / APP 备案后，请把下方备案号替换为你的真实备案号并取消注释 -->
+      <!-- <p class="icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">X ICP备XXXXXXXX号-1 · X ICP备XXXXXXXX号-2A</a></p> -->
+    </footer>
+  </div>
+
+  <script>
+    function setLang(l) {
+      document.body.className = 'lang-' + l;
+      ['zh', 'en', 'ja'].forEach(k => document.getElementById('btn-' + k).classList.toggle('active', k === l));
+      localStorage.setItem('keepone_lang', l);
+    }
+    (function initLang() {
+      const saved = localStorage.getItem('keepone_lang');
+      if (saved && ['zh','en','ja'].includes(saved)) return setLang(saved);
+      const nav = (navigator.language || 'zh').toLowerCase();
+      if (nav.startsWith('ja')) setLang('ja');
+      else if (nav.startsWith('zh')) setLang('zh');
+      else setLang('en');
+    })();
+  </script>
+</body>
+</html>

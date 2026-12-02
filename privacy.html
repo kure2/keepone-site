@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <title>隐私政策 / Privacy Policy — 留一张 KeepOne</title>
+  <style>
+    :root { --bg: #F7F5F0; --surface: #FFFFFF; --accent: #145946; --text: #1E2522; --muted: #5B6661; --border: rgba(20,89,70,0.12); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .container { max-width: 780px; margin: 0 auto; padding: 24px 20px 60px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    a.back { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .lang-switch { display: inline-flex; gap: 4px; background: rgba(20,89,70,0.08); padding: 3px; border-radius: 999px; }
+    .lang-switch button { border: 0; background: transparent; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .lang-switch button.active { background: var(--accent); color: #fff; }
+    h1 { font-size: 28px; margin-bottom: 6px; }
+    .updated { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    section { background: var(--surface); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; border: 1px solid rgba(0,0,0,0.04); }
+    h2 { font-size: 17px; color: var(--accent); margin-bottom: 8px; }
+    p { font-size: 14.5px; color: var(--muted); }
+    [data-lang] { display: none; }
+    body.lang-zh [data-lang="zh"], body.lang-en [data-lang="en"], body.lang-ja [data-lang="ja"] { display: block; }
+  </style>
+</head>
+<body class="lang-zh">
+  <div class="container">
+    <header>
+      <a class="back" href="index.html">← KeepOne / 留一张</a>
+      <div class="lang-switch">
+        <button onclick="setLang('zh')" id="btn-zh" class="active">中文</button>
+        <button onclick="setLang('en')" id="btn-en">EN</button>
+        <button onclick="setLang('ja')" id="btn-ja">日本語</button>
+      </div>
+    </header>
+
+    <div data-lang="zh">
+      <h1>《留一张》隐私政策</h1>
+      <p class="updated">生效与更新日期：2026 年 12 月 2 日</p>
+      <section><h2>1. 核心隐私承诺</h2><p>“留一张”（KeepOne）是一款完全在你的 iPhone 本机离线运行的照片整理工具。我们不设立用户账号，不收集任何个人身份信息，也不会向开发者或任何第三方服务器上传你的照片、视频、相册目录、OCR 识别文本或 EXIF 元数据。</p></section>
+      <section><h2>2. 相册访问权限的用途</h2><p>本应用仅在你明确授权照片图库权限（NSPhotoLibraryUsageDescription）后读取系统相册，用于在本机完成时间轴整理、重复照片检测、大视频压缩、屏幕截图与往年今日回忆整理，以及在你手动确认后执行删除。你可随时在「系统设置 &gt; 隐私与安全性 &gt; 照片」中修改或撤销权限。</p></section>
+      <section><h2>3. 敏感照片识别与面容 ID 说明</h2><p>当你主动启用“敏感照片保护”扫描时，本应用仅在本机调用 Apple 原生 Vision 框架离线识别身份证、护照、银行卡与驾驶证，并仅在应用内整理列表中为你隐藏，不修改系统隐藏相簿，不上传识别结果。面容 ID / 触控 ID 仅用于本机解锁，应用无法获取你的生物特征数据。</p></section>
+      <section><h2>4. 照片定位与地图展示说明</h2><p>本应用不采集设备实时位置。仅当你主动查看照片 EXIF 详情时，才会读取媒体文件自身内嵌的 GPS 坐标，并调用 Apple MapKit 与地理编码服务展示静态地图预览，遵循 Apple 隐私政策，应用不记录亦不上传位置信息。</p></section>
+      <section><h2>5. 本机缓存、小组件与偏好存储</h2><p>本应用仅在设备私有应用沙盒（Application Support、UserDefaults、App Group 共享容器）内保存轻量本地增量索引、桌面“往年今日”小组件所需的低分辨率缩略图以及偏好设置；本机 Keychain 仅记录离线免费体验次数。卸载本应用后，沙盒缓存与设置将随系统自动清除。</p></section>
+      <section><h2>6. 可选本地 CLIP 模型下载说明</h2><p>当你主动选择下载“本地 CLIP 语义模型”时，本应用仅通过 HTTPS 拉取公开只读模型权重与词表文件，并逐文件校验 SHA-256；此过程不传输任何照片、搜索词或个人身份信息。模型编译与推理均在 iPhone Neural Engine 离线完成，随时可一键删除释放空间。</p></section>
+      <section><h2>7. 删除操作的安全保障</h2><p>每次删除均由你主动发起并经由 iOS 系统弹窗二次确认；删除项目会先移入系统「照片 &gt; 最近删除」，可在保留期内恢复。</p></section>
+      <section><h2>8. 订阅、内购、开源许可与联系方式</h2><p>Pro 订阅与一次性买断交易全部通过 Apple App Store（StoreKit 2）直接处理，我们无法获取你的支付信息。本应用未集成任何第三方广告、统计或追踪 SDK。可选本地语义模型基于开源项目 OFA-Sys/chinese-clip（Apache-2.0 License）转换。使用条款遵循 Apple 标准 EULA（<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">查看条款</a>）。如有任何问题，请联系：<a href="mailto:reindeer0826@gmail.com">reindeer0826@gmail.com</a>。</p></section>
+    </div>
+
+    <div data-lang="en">
+      <h1>KeepOne Privacy Policy</h1>
+      <p class="updated">Effective &amp; Last Updated: December 2, 2026</p>
+      <section><h2>1. Core Privacy Commitment</h2><p>KeepOne is a 100% on-device iOS photo organizer. We require no accounts, collect zero personal information, and never upload your photos, videos, albums, OCR text, or EXIF metadata to our servers or any third party.</p></section>
+      <section><h2>2. Photo Library Access</h2><p>With your explicit Photo Library permission, KeepOne reads media strictly locally to detect duplicates, organize screenshots and memories, compress large videos, and delete items only after your explicit confirmation. You can adjust or revoke access anytime in iOS Settings &gt; Privacy &amp; Security &gt; Photos.</p></section>
+      <section><h2>3. Sensitive Document Guard &amp; Face ID</h2><p>When enabled, KeepOne uses Apple's on-device Vision framework offline to detect IDs, passports, driver licenses, and payment cards, hiding them inside KeepOne's cleanup lists without altering iOS's Hidden album. Face ID / Touch ID authentication is handled entirely by iOS; KeepOne never accesses biometric data.</p></section>
+      <section><h2>4. Photo Location &amp; Map Preview</h2><p>KeepOne does not collect live device location. Only when you open a photo's EXIF details does the app read GPS coordinates embedded inside that photo and request a static map preview via Apple MapKit under Apple's privacy policy.</p></section>
+      <section><h2>5. Local Cache, Widget &amp; Preferences</h2><p>Lightweight local indexes, low-resolution thumbnails for the On This Day Home Screen widget, and app preferences are stored strictly inside your device's private sandbox (Application Support, UserDefaults, and App Group container). On-device Keychain stores only local free-trial counts. Uninstalling the app clears all sandbox caches automatically.</p></section>
+      <section><h2>6. Optional Local CLIP Model Download</h2><p>If you choose to download the optional Local CLIP model, KeepOne downloads only public read-only model weights and vocabulary files over HTTPS with strict per-file SHA-256 verification. Zero photos, queries, or personal identifiers are ever transmitted. All compilation and inference happen offline on Apple Neural Engine, and you can delete the model anytime.</p></section>
+      <section><h2>7. Safe Deletion</h2><p>KeepOne never deletes media without your explicit action and iOS system confirmation. Deleted items move to Apple Photos &gt; Recently Deleted, where they remain recoverable during the system retention window.</p></section>
+      <section><h2>8. Subscriptions, Open Source &amp; Contact</h2><p>All Pro subscriptions and lifetime purchases are processed directly by Apple via StoreKit 2. KeepOne integrates zero third-party ad, analytics, or tracking SDKs. The optional local semantic model is derived from OFA-Sys/chinese-clip under the Apache-2.0 License. Terms of Use follow Apple's Standard EULA (<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">View EULA</a>). Contact: <a href="mailto:reindeer0826@gmail.com">reindeer0826@gmail.com</a>.</p></section>
+    </div>
+
+    <div data-lang="ja">
+      <h1>KeepOne プライバシーポリシー</h1>
+      <p class="updated">発効・最終更新日：2026年12月2日</p>
+      <section><h2>1. 基本方針</h2><p>KeepOneはiPhone端末内で100%オフライン動作する写真整理アプリです。アカウント登録は不要で、個人情報の収集や、写真・動画・OCR文字・EXIF情報の外部サーバー送信は一切行いません。</p></section>
+      <section><h2>2. 写真ライブラリへのアクセス</h2><p>ユーザーの許可を得た場合のみ端末内で写真を読み込み、重複検出・スクショ整理・動画圧縮・過去の今日の思い出表示・ユーザー確認後の削除を行います。設定アプリからいつでも権限を変更・取り消しできます。</p></section>
+      <section><h2>3. 機密書類検出とFace ID</h2><p>Apple純正のVisionフレームワークをオフラインで使用し、身分証やカードを端末内で検出してアプリ内一覧から非表示にします。Face ID / Touch ID認証はiOSが処理し、生体情報を当方が取得することはありません。</p></section>
+      <section><h2>4. 写真の位置情報と地図表示</h2><p>端末の現在地は取得しません。写真のEXIF詳細を開いた場合のみ写真内のGPS座標を読み込み、Apple MapKitでプレビュー表示します。</p></section>
+      <section><h2>5. 端末内キャッシュ・ウィジェット・設定</h2><p>軽量インデックス、「過去の今日」ウィジェット用サムネイル、各種設定は端末内の専用サンドボックス（Application Support・UserDefaults・App Group）にのみ保存されます。Keychainには無料体験回数のみ保存され、アプリ削除時にキャッシュは自動消去されます。</p></section>
+      <section><h2>6. 任意のローカルCLIPモデルについて</h2><p>ローカルCLIPモデルをダウンロードする場合、HTTPS経由で公開モデルファイルのみを取得しSHA-256検証を行います。写真や検索語は一切送信されず、推論はすべて端末内Neural Engineで完結します。</p></section>
+      <section><h2>7. 削除の安全性</h2><p>すべての削除はユーザーの操作とiOS確認ダイアログを経て実行され、削除項目は「最近削除した項目」へ移動します。</p></section>
+      <section><h2>8. 課金・オープンソース・お問い合わせ</h2><p>すべての課金はApple App Store（StoreKit 2）で処理されます。広告・計測・追跡SDKは一切搭載していません。任意のローカルモデルはApache-2.0ライセンスのOFA-Sys/chinese-clipに基づきます。利用規約はApple標準EULA（<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">こちら</a>）に準拠します。お問い合わせ：<a href="mailto:reindeer0826@gmail.com">reindeer0826@gmail.com</a></p></section>
+    </div>
+  </div>
+  <script>
+    function setLang(l) {
+      document.body.className = 'lang-' + l;
+      ['zh', 'en', 'ja'].forEach(k => document.getElementById('btn-' + k).classList.toggle('active', k === l));
+      localStorage.setItem('keepone_lang', l);
+    }
+    (function initLang() {
+      const saved = localStorage.getItem('keepone_lang');
+      if (saved && ['zh','en','ja'].includes(saved)) return setLang(saved);
+      const nav = (navigator.language || 'zh').toLowerCase();
+      if (nav.startsWith('ja')) setLang('ja');
+      else if (nav.startsWith('zh')) setLang('zh');
+      else setLang('en');
+    })();
+  </script>
+</body>
+</html>
