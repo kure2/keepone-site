@@ -65,9 +65,9 @@
     body.lang-ja .lang-inline-flex[data-lang="ja"] { display: inline-flex !important; }
 
     .container {
-      max-width: 1120px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 28px;
     }
 
     /* Sticky glass navigation */
@@ -145,9 +145,9 @@
 
     /* Hero section */
     .hero {
-      padding: 64px 0 72px;
+      padding: 54px 0 68px;
       display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
       gap: 48px;
       align-items: center;
     }
@@ -257,11 +257,11 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 58px 24px 66px;
+      padding: 64px 20px 72px;
     }
     .hero-aura {
       position: absolute;
-      inset: 22px 12px 22px 12px;
+      inset: 22px 10px 22px 10px;
       border-radius: 36px;
       background:
         radial-gradient(circle at 22% 22%, rgba(20, 89, 70, 0.16), transparent 56%),
@@ -273,9 +273,9 @@
     .phone-frame {
       position: relative;
       z-index: 2;
-      width: 278px;
-      padding: 9px;
-      border-radius: 46px;
+      width: 344px;
+      padding: 10px;
+      border-radius: 52px;
       background: linear-gradient(160deg, #323735 0%, #191D1B 55%, #2B302E 100%);
       box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255,255,255,0.16);
       transition: transform 0.35s cubic-bezier(.22,.61,.36,1);
@@ -285,18 +285,19 @@
     }
     .phone-screen {
       position: relative;
-      border-radius: 38px;
+      border-radius: 43px;
       overflow: hidden;
       background: var(--bg);
       aspect-ratio: 1206 / 2622;
+      cursor: zoom-in;
     }
     .phone-island {
       position: absolute;
-      top: 9px;
+      top: 10px;
       left: 50%;
       transform: translateX(-50%);
-      width: 82px;
-      height: 23px;
+      width: 96px;
+      height: 27px;
       border-radius: 999px;
       background: #0F1211;
       z-index: 4;
@@ -307,6 +308,27 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+    .zoom-hint {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 5;
+      background: rgba(15, 22, 19, 0.72);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    .phone-screen:hover .zoom-hint {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Floating hero badges */
@@ -523,14 +545,17 @@
     }
     .spotlight {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 44px;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      gap: 48px;
       align-items: center;
       background: var(--surface);
       border: 1px solid rgba(20, 89, 70, 0.09);
       border-radius: 30px;
-      padding: 44px;
+      padding: 46px 48px;
       box-shadow: var(--shadow-sm);
+    }
+    .spotlight.reverse {
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
     }
     .spotlight.reverse .sp-visual { order: -1; }
 
@@ -675,34 +700,34 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 20px;
+      gap: 22px;
       background: linear-gradient(155deg, #F6F3EC 0%, #ECE7DC 100%);
-      border-radius: 24px;
-      padding: 28px 20px;
+      border-radius: 26px;
+      padding: 36px 26px;
       position: relative;
     }
     .sp-visual .phone-frame {
-      width: 266px;
+      width: 364px;
     }
 
     /* Authentic 4x2 iOS Home Screen Widget Card (matching MemoryWidget.swift) */
     .ios-widget-card {
       width: 100%;
-      max-width: 342px;
+      max-width: 408px;
       background: #F7F5F0;
-      border-radius: 24px;
-      padding: 13px;
+      border-radius: 26px;
+      padding: 15px;
       display: grid;
-      grid-template-columns: 126px minmax(0, 1fr);
-      gap: 13px;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 15px;
       box-shadow: 0 18px 42px rgba(17, 36, 29, 0.15), 0 0 0 1px rgba(20, 89, 70, 0.08);
       position: relative;
     }
     .ios-widget-hero {
       position: relative;
-      width: 126px;
-      height: 126px;
-      border-radius: 15px;
+      width: 148px;
+      height: 148px;
+      border-radius: 17px;
       overflow: hidden;
     }
     .ios-widget-hero img {
@@ -768,9 +793,9 @@
     }
     .ios-widget-thumb {
       position: relative;
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -947,7 +972,58 @@
     footer a:hover { color: var(--accent); }
     .icp { font-size: 12px; opacity: 0.78; margin-top: 8px; }
 
+    /* Lightbox click-to-zoom modal for PC viewing */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(11, 22, 18, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lightbox img {
+      max-height: 86vh;
+      max-width: 92vw;
+      width: auto;
+      height: auto;
+      border-radius: 34px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), 0 0 0 8px #1E2321, 0 0 0 9px rgba(255,255,255,0.16);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,0.24); }
+
     /* Responsive */
+    @media (max-width: 1060px) {
+      .phone-frame { width: 300px; }
+      .sp-visual .phone-frame { width: 316px; }
+    }
     @media (max-width: 960px) {
       .hero {
         grid-template-columns: 1fr;
@@ -956,10 +1032,10 @@
       }
       .hero-sub { margin-left: auto; margin-right: auto; }
       .cta-row, .hero-meta { justify-content: center; }
-      .float-privacy { right: 4px; top: 14px; }
+      .float-privacy { right: 4px; top: 8px; }
       .float-widget-mini { left: 4px; bottom: 8px; }
       .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .spotlight {
+      .spotlight, .spotlight.reverse {
         grid-template-columns: 1fr;
         padding: 28px 22px;
         gap: 28px;
@@ -973,11 +1049,14 @@
       nav .hide-mobile { display: none; }
       .trust-banner { padding: 30px 22px; }
       .trust-grid { grid-template-columns: 1fr; }
-      .phone-frame { width: 252px; }
-      .sp-visual .phone-frame { width: 244px; }
+      .phone-frame { width: 268px; padding: 9px; border-radius: 44px; }
+      .phone-screen { border-radius: 36px; }
+      .phone-island { width: 80px; height: 22px; top: 8px; }
+      .sp-visual { padding: 24px 16px; }
+      .sp-visual .phone-frame { width: 268px; }
       .float-privacy, .float-widget-mini { position: static; margin-top: 12px; max-width: 100%; width: auto; white-space: normal; }
       .hero-stage { flex-direction: column; padding: 16px 6px; }
-      .ios-widget-card { grid-template-columns: 106px minmax(0, 1fr); }
+      .ios-widget-card { grid-template-columns: 106px minmax(0, 1fr); padding: 12px; gap: 12px; }
       .ios-widget-hero { width: 106px; height: 106px; }
       .ios-widget-thumb { width: 34px; height: 34px; }
     }
@@ -1573,6 +1652,13 @@
     </footer>
   </main>
 
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button class="lightbox-close" type="button" onclick="closeLightbox()" aria-label="Close">×</button>
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" onclick="closeLightbox()" />
+    </div>
+  </div>
+
   <script>
     let currentLang = 'zh';
 
@@ -1604,6 +1690,34 @@
       if (descEl) descEl.textContent = desc;
     }
 
+    function openLightbox(src, alt) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      if (!lb || !img) return;
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      if (!lb) return;
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+    const zoomHintCopy = { zh: '点击查看大图', en: 'Click to zoom', ja: 'クリックで拡大' };
+    document.querySelectorAll('.phone-screen').forEach(screen => {
+      const img = screen.querySelector('img.screen-img');
+      if (!img) return;
+      const hint = document.createElement('span');
+      hint.className = 'zoom-hint';
+      screen.appendChild(hint);
+      screen.addEventListener('click', () => openLightbox(img.src, img.alt));
+    });
+
     function setLang(l) {
       currentLang = l;
       document.body.className = 'lang-' + l;
@@ -1615,6 +1729,9 @@
       document.querySelectorAll('.screen-img').forEach(img => {
         const key = img.getAttribute('data-screen');
         if (key) img.src = 'assets/screens/' + l + '_' + key + '.webp';
+      });
+      document.querySelectorAll('.zoom-hint').forEach(el => {
+        el.textContent = zoomHintCopy[l] || zoomHintCopy.en;
       });
       const slider = document.getElementById('sim-slider');
       if (slider) updateSimDemo(slider.value);
