@@ -822,7 +822,7 @@
       text-align: center;
     }
 
-    /* Flow pill for Back To That Day */
+    /* Flow pill & Context Menu Preview for Jump To That Day */
     .flow-steps {
       display: flex;
       align-items: center;
@@ -831,6 +831,7 @@
       font-size: 13px;
       font-weight: 600;
       color: var(--accent-dark);
+      margin-bottom: 18px;
     }
     .flow-node {
       background: var(--bg);
@@ -839,6 +840,85 @@
       border-radius: 12px;
     }
     .flow-arrow { color: var(--amber); font-weight: 800; }
+
+    /* Authentic iOS frosted context menu preview card */
+    .ctx-menu-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(20, 89, 70, 0.14);
+      border-radius: 20px;
+      padding: 8px;
+      box-shadow: 0 14px 34px rgba(17, 36, 29, 0.08);
+      max-width: 390px;
+    }
+    .ctx-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 12px;
+      border-radius: 13px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .ctx-menu-item.muted { opacity: 0.72; }
+    .ctx-menu-item.active {
+      background: linear-gradient(135deg, rgba(20, 89, 70, 0.11), rgba(20, 89, 70, 0.05));
+      border: 1px solid rgba(20, 89, 70, 0.22);
+      color: var(--accent-dark);
+    }
+    .ctx-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(20, 89, 70, 0.09);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .ctx-menu-item.active .ctx-icon {
+      background: var(--accent);
+      color: #fff;
+    }
+    .ctx-menu-text strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .ctx-menu-item.active .ctx-menu-text strong {
+      color: var(--accent-dark);
+    }
+    .ctx-menu-text small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .ctx-menu-sep {
+      height: 1px;
+      background: rgba(20, 89, 70, 0.08);
+      margin: 4px 10px;
+    }
+
+    /* Feature highlight mini pills row */
+    .memory-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .memory-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
 
     /* Pricing Section */
     .pricing-section {
@@ -1414,12 +1494,15 @@
 
           <div class="query-examples">
             <span class="q-pill" data-lang="zh">🔍 “今年夏天的晚霞照片”</span>
+            <span class="q-pill" data-lang="zh">🔍 “在寺庙吃饭”</span>
             <span class="q-pill" data-lang="zh">🔍 “包含发票文字的截图”</span>
             <span class="q-pill" data-lang="zh">🔍 “超过 200MB 的视频”</span>
             <span class="q-pill" data-lang="en">🔍 “2026 summer sunset photos”</span>
+            <span class="q-pill" data-lang="en">🔍 “eating at a temple”</span>
             <span class="q-pill" data-lang="en">🔍 “screenshots containing receipt”</span>
             <span class="q-pill" data-lang="en">🔍 “videos larger than 200MB”</span>
             <span class="q-pill" data-lang="ja">🔍 「今年の夏の夕焼け写真」</span>
+            <span class="q-pill" data-lang="ja">🔍 「お寺で食事」</span>
             <span class="q-pill" data-lang="ja">🔍 「領収書の文字があるスクショ」</span>
             <span class="q-pill" data-lang="ja">🔍 「200MB以上の動画」</span>
           </div>
@@ -1443,18 +1526,35 @@
             <span data-lang="en">04 · ON THIS DAY MEMORIES &amp; 4×2 iOS WIDGET</span>
             <span data-lang="ja">04 · 「過去の今日」思い出 ＆ 4×2 iOSウィジェット</span>
           </span>
-          <h3 data-lang="zh">把珍藏的往年今日，每天零点温柔摆上 iPhone 桌面</h3>
-          <h3 data-lang="en">Wake up to cherished On This Day moments right on your Home Screen.</h3>
-          <h3 data-lang="ja">過去の今日の思い出を、毎日0時にホーム画面へお届け。</h3>
+          <h3 data-lang="zh">把压箱底的往年今日，每天零点温柔摆上桌面</h3>
+          <h3 data-lang="en">Rediscover forgotten years every morning — right on your Home Screen.</h3>
+          <h3 data-lang="ja">眠っていた過去の思い出を、毎日0時にホーム画面へ。</h3>
 
-          <p class="lead" data-lang="zh">整理相册不该是枯燥的家务。按「往年今日 / 前一天 / 后一天 / 往年本周」翻看历年同一天的照片与视频，边重温故事边顺手清掉多余废片；配合专为 iOS 打造的 4×2 纸感杂志风桌面小组件，每天一抬眼就能看见往年的今天。</p>
-          <p class="lead" data-lang="en">Organizing photos should feel rewarding, not tedious. Browse past years by On This Day, previous/next day, or On This Week—and place our editorial 4×2 Home Screen widget so a fresh memory greets you every midnight.</p>
-          <p class="lead" data-lang="ja">「過去の今日・前日・翌日・過去の今週」で思い出を振り返りながら、不要な写真もついでに整理。雑誌風の4×2ホーム画面ウィジェットが毎日0時に自動で更新されます。</p>
+          <p class="lead" data-lang="zh">手机里存着几万张照片，真正会翻回去看的却寥寥无几。「往年今日」把 1 年前、3 年前甚至多年前的同一天重新聚合到眼前——不用刻意翻找，每天解锁 iPhone 就能在 4×2 杂志风桌面小组件上遇见旧时光；点进应用，更能边重温回忆边顺手整理当年拍废的多余照片。</p>
+          <p class="lead" data-lang="en">Thousands of memories sit buried deep in your camera roll. On This Day gathers every photo and video taken on today’s date across past years—bringing them right to your iPhone Home Screen via an editorial 4×2 widget, and turning daily nostalgia into an effortless 1-minute cleanup ritual.</p>
+          <p class="lead" data-lang="ja">何万枚もの写真の中に埋もれた思い出を、1年前・2年前・何年前の同じ日ごとにまとめてお届け。雑誌風の4×2ホーム画面ウィジェットが毎日0時に自動更新され、思い出を振り返りながら当時の不要な写真もついでに整理できます。</p>
 
           <ul class="sp-bullets">
-            <li><span class="ck">✓</span><span data-lang="zh"><strong>严格尊重隐私隐藏：</strong>小组件自动跳过你标记隐藏的敏感证件与私密照，绝不在桌面社死。</span><span data-lang="en"><strong>Strictly respects hidden photos:</strong> sensitive IDs &amp; private items are automatically excluded from the widget.</span><span data-lang="ja"><strong>機密非表示を厳守：</strong>保護対象の身分証やプライベート写真はウィジェットに一切表示しません。</span></li>
-            <li><span class="ck">✓</span><span data-lang="zh"><strong>零点自动刷新 · 轻点直达：</strong>通过本机 App Group 预缓存未来 3 天低清缩略图，省电离线，点一下直达回忆页。</span><span data-lang="en"><strong>Zero-upload midnight refresh:</strong> pre-caches 3 days of thumbnails strictly on-device via App Group; tap to jump straight in.</span><span data-lang="ja"><strong>完全オフライン更新：</strong>App Group経由で端末内キャッシュし、タップで思い出ページへ直行。</span></li>
+            <li><span class="ck">✓</span><span data-lang="zh"><strong>不止「往年今日」，还支持「前一天 / 后一天 / 往年本周」：</strong>就算今天刚好没拍过照，一键切换「往年本周」或前后日期，同样有回忆可看；配合右侧年份滑块快速定位任意年份。</span><span data-lang="en"><strong>On This Day, Prev/Next Day &amp; This Week:</strong> switch seamlessly when a specific date is quiet, plus a side year-scrubber to jump across years instantly.</span><span data-lang="ja"><strong>「過去の今日・前日・翌日・過去の今週」を自在に切替：</strong>今日撮った写真がない日でも「過去の今週」ですぐ思い出に出会えます。</span></li>
+            <li><span class="ck">✓</span><span data-lang="zh"><strong>边回忆、边减负的温柔闭环：</strong>重温旧时光的同时，一键删除当年拍糊的废片、压缩占空间的大视频，或点击照片直接「回到那天」展开整天故事。</span><span data-lang="en"><strong>Relive while tidying effortlessly:</strong> trim blurry takes, compress oversized clips, or jump straight into “Jump to That Day” from any memory photo.</span><span data-lang="ja"><strong>振り返りながら無理なく整理：</strong>思い出を楽しみつつブレた写真や大容量動画を整理し、気になる1枚から「その日へ戻る」へ直行。</span></li>
+            <li><span class="ck">✓</span><span data-lang="zh"><strong>4×2 纸感桌面小组件 · 零点自动刷新：</strong>通过本机 App Group 预缓存未来 3 天缩略图，纯离线不耗电、零上传，轻点小组件直达回忆页。</span><span data-lang="en"><strong>4×2 editorial widget · auto midnight refresh:</strong> pre-caches 3 days of thumbnails locally via App Group—zero cloud uploads, tap to open directly.</span><span data-lang="ja"><strong>4×2ウィジェット・毎日0時自動更新：</strong>App Groupで端末内にオフラインキャッシュ。タップ1回で思い出ページへ直行します。</span></li>
+            <li><span class="ck">✓</span><span data-lang="zh"><strong>严格尊重敏感隐私隐藏：</strong>小组件与回忆页均自动过滤身份证、银行卡及你隐藏的私密照片，绝不在桌面尴尬曝光。</span><span data-lang="en"><strong>Strictly honors private &amp; ID hiding:</strong> sensitive documents and hidden photos never appear on your Home Screen widget.</span><span data-lang="ja"><strong>機密非表示を厳格に反映：</strong>保護対象の身分証やプライベート写真はウィジェットにも一切表示されません。</span></li>
           </ul>
+
+          <div class="memory-pills">
+            <span class="memory-pill" data-lang="zh">📅 往年今日 / 往年本周</span>
+            <span class="memory-pill" data-lang="zh">↔️ 前一天 / 后一天漫游</span>
+            <span class="memory-pill" data-lang="zh">🖼️ 4×2 零点自动刷新小组件</span>
+            <span class="memory-pill" data-lang="zh">🛡️ 隐藏敏感照绝不曝光</span>
+            <span class="memory-pill" data-lang="en">📅 On This Day &amp; This Week</span>
+            <span class="memory-pill" data-lang="en">↔️ Prev / Next Day Browsing</span>
+            <span class="memory-pill" data-lang="en">🖼️ 4×2 Midnight Widget</span>
+            <span class="memory-pill" data-lang="en">🛡️ Auto-Hides Sensitive IDs</span>
+            <span class="memory-pill" data-lang="ja">📅 過去の今日 / 過去の今週</span>
+            <span class="memory-pill" data-lang="ja">↔️ 前日・翌日へすぐ移動</span>
+            <span class="memory-pill" data-lang="ja">🖼️ 4×2 毎日0時更新ウィジェット</span>
+            <span class="memory-pill" data-lang="ja">🛡️ 機密写真は表示しない</span>
+          </div>
         </div>
 
         <div class="sp-visual">
@@ -1512,31 +1612,64 @@
             <span data-lang="en">05 · JUMP TO THAT DAY</span>
             <span data-lang="ja">05 · ワンタップで「その日へ戻る」</span>
           </span>
-          <h3 data-lang="zh">从任意一张照片出发，一键「回到那天」看完整故事</h3>
-          <h3 data-lang="en">Found one special photo? “Jump to That Day” for the full story.</h3>
-          <h3 data-lang="ja">1枚の思い出から、「その日」の全写真・動画へ一瞬でタイムスリップ。</h3>
+          <h3 data-lang="zh">搜到一张难忘旧照？长按一键「回到那天」，找回整天记忆</h3>
+          <h3 data-lang="en">Found one forgotten photo? Long-press “Jump to That Day” to relive the whole day.</h3>
+          <h3 data-lang="ja">見つけた1枚から長押しで「その日へ戻る」。1日の物語が丸ごと蘇る。</h3>
 
-          <p class="lead" data-lang="zh">在往年回忆、AI 搜索或重复照里翻到一张触动你的照片，往往只看到孤零零的一张，想不起那天前后还去了哪儿。在留一张全屏看图时，轻点「回到那天」，立即按拍摄时间正序展开那一整天的全部照片与视频。</p>
-          <p class="lead" data-lang="en">When a single search hit or memory sparks nostalgia, seeing just one isolated frame isn’t enough. Tap “Jump to That Day” on any photo or video to instantly unfold everything you shot that entire day in chronological order—plus seamless previous/next active-day jumping.</p>
-          <p class="lead" data-lang="ja">検索結果や思い出から気になる1枚を見つけたら、「その日へ戻る」をタップするだけ。その日1日に撮影したすべての写真と動画を時系列で一気に振り返り、前後の撮影日にもシームレスに移動できます。</p>
+          <p class="lead" data-lang="zh">用 AI 搜出一句“在寺庙吃饭”或“今年夏天的晚霞”，或在往年今日、重复照里偶遇一张有故事的画面时，只看孤零零的一张远远不够——你一定想看看那天前后还去了哪儿、同行拍了什么。在留一张的任何页面，长按照片（或全屏打开菜单）轻点<strong>「回到那天」</strong>，立刻穿越回那一整天。</p>
+          <p class="lead" data-lang="en">Whether you find a gem via AI search (“eating at a temple”, “2026 summer sunset”), On This Day, or duplicate cleanup, seeing a single isolated photo rarely tells the whole story. Long-press any thumbnail or tap the fullscreen menu anywhere in KeepOne and hit <strong>“Jump to That Day”</strong> to unfold every photo and video shot that day.</p>
+          <p class="lead" data-lang="ja">AI検索（「お寺で食事」など）や「過去の今日」、重複整理の中で懐かしい1枚に出会ったとき、その1枚だけでは前後の出来事まで思い出せないもの。アプリ内のどこからでも長押しメニューで<strong>「その日へ戻る」</strong>を選べば、その日1日に撮ったすべての写真と動画を一気に開けます。</p>
 
           <ul class="sp-bullets">
-            <li><span class="ck">✓</span><span data-lang="zh"><strong>智能跳转「上一天 / 下一天」：</strong>自动跳过无拍摄记录的空白日期，连续重温整趟旅程。</span><span data-lang="en"><strong>Smart Previous / Next Day jump:</strong> skips empty dates automatically so you glide through a whole trip.</span><span data-lang="ja"><strong>撮影日をスマート移動：</strong>写真がない日を自動でスキップし、旅行の全日程をなめらかに振り返り。</span></li>
-            <li><span class="ck">✓</span><span data-lang="zh"><strong>重温同时顺手整理：</strong>支持全选当日、隐私隐藏保护、去 EXIF 分享或顺手清理废片。</span><span data-lang="en"><strong>Relive &amp; tidy together:</strong> select all, share cleanly without EXIF, or trim extra shots right from the day view.</span><span data-lang="ja"><strong>振り返りながら整理完了：</strong>その日の写真の一括選択・EXIF削除共有・不要カット整理までそのまま実行。</span></li>
+            <li><span class="ck">✓</span><span data-lang="zh"><strong>全应用任意位置长按直达：</strong>智能找图结果、往年今日、重复照片、大体积视频与全屏查看器全部支持长按呼出「回到那天」。</span><span data-lang="en"><strong>One long-press from anywhere:</strong> works across Smart Finder results, On This Day, Duplicates, Large Videos, and the fullscreen viewer.</span><span data-lang="ja"><strong>アプリ内のどこからでも長押し起動：</strong>スマート検索・過去の今日・重複一覧・全画面表示のすべてからすぐ移動。</span></li>
+            <li><span class="ck">✓</span><span data-lang="zh"><strong>正序展开整天 + 绿色「来源」锚点：</strong>按拍摄时间从早到晚完整排列当日全部照片与视频，并用「来源」徽章标出原图，绝不迷失上下文。</span><span data-lang="en"><strong>Chronological full day + “Origin” badge:</strong> displays every photo &amp; video from morning to night and highlights your starting photo with an Origin tag.</span><span data-lang="ja"><strong>時系列で1日を展開＋「起点」バッジ：</strong>朝から夜まで撮影順に並べ、元の写真にバッジを付けて迷わず振り返り。</span></li>
+            <li><span class="ck">✓</span><span data-lang="zh"><strong>智能跳过空白日的「上一天 / 下一天」：</strong>连续回看多日旅行时自动跳过无拍摄日期，轻松把整趟旅程从头重温到尾。</span><span data-lang="en"><strong>Smart Prev / Next active-day jumping:</strong> skips empty calendar gaps automatically so you glide through a multi-day trip.</span><span data-lang="ja"><strong>撮影日をスマート移動：</strong>写真がない日を自動でスキップし、旅行の全日程をスムーズに回想。</span></li>
+            <li><span class="ck">✓</span><span data-lang="zh"><strong>重温当下即可完成整理：</strong>支持一键全选当日、同步系统「个人收藏」、去 EXIF 隐私分享或顺手清理废片。</span><span data-lang="en"><strong>Tidy while you reminisce:</strong> select all, sync Apple Photos Favorites, share without EXIF/GPS, or clean up extras right away.</span><span data-lang="ja"><strong>その場で整理も完結：</strong>一括選択・お気に入り同期・EXIF削除共有・不要写真の整理までそのまま実行。</span></li>
           </ul>
 
           <div class="flow-steps">
-            <span class="flow-node" data-lang="zh">任意照片 / 搜索结果</span>
-            <span class="flow-node" data-lang="en">Any Photo / Search Hit</span>
-            <span class="flow-node" data-lang="ja">任意の写真・検索結果</span>
+            <span class="flow-node" data-lang="zh">AI 搜图 / 往年今日</span>
+            <span class="flow-node" data-lang="en">AI Search / Memories</span>
+            <span class="flow-node" data-lang="ja">AI検索 / 過去の今日</span>
             <span class="flow-arrow">→</span>
-            <span class="flow-node" data-lang="zh">点击「回到那天」</span>
-            <span class="flow-node" data-lang="en">Tap “Back to That Day”</span>
-            <span class="flow-node" data-lang="ja">「その日へ戻る」をタップ</span>
+            <span class="flow-node" data-lang="zh">长按「回到那天」</span>
+            <span class="flow-node" data-lang="en">Long-press “Jump to That Day”</span>
+            <span class="flow-node" data-lang="ja">長押し「その日へ戻る」</span>
             <span class="flow-arrow">→</span>
-            <span class="flow-node" data-lang="zh">展开当天全部照片与视频</span>
-            <span class="flow-node" data-lang="en">Full-Day Timeline &amp; Videos</span>
-            <span class="flow-node" data-lang="ja">その日の全写真・動画を展開</span>
+            <span class="flow-node" data-lang="zh">展开当天全片</span>
+            <span class="flow-node" data-lang="en">Full-Day Story</span>
+            <span class="flow-node" data-lang="ja">1日の全写真を展開</span>
+          </div>
+
+          <!-- Authentic iOS Long-Press Context Menu Highlight -->
+          <div class="ctx-menu-card" aria-label="Long-press context menu preview">
+            <div class="ctx-menu-item muted">
+              <div class="ctx-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="ctx-menu-text">
+                <strong data-lang="zh">去隐私分享</strong>
+                <strong data-lang="en">Private Share (No EXIF)</strong>
+                <strong data-lang="ja">プライバシー保護共有</strong>
+                <small data-lang="zh">分享不携带定位和 EXIF 的副本（不影响原片）</small>
+                <small data-lang="en">Strips GPS &amp; EXIF metadata from the shared copy</small>
+                <small data-lang="ja">位置情報やEXIFを除いたコピーを安全に共有</small>
+              </div>
+            </div>
+            <div class="ctx-menu-sep"></div>
+            <div class="ctx-menu-item active">
+              <div class="ctx-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="ctx-menu-text">
+                <strong data-lang="zh">回到那天</strong>
+                <strong data-lang="en">Jump to That Day</strong>
+                <strong data-lang="ja">その日へ戻る</strong>
+                <small data-lang="zh">查看 2026年11月28日 当天全部照片与视频 →</small>
+                <small data-lang="en">View all photos &amp; videos from Nov 28, 2026 →</small>
+                <small data-lang="ja">2026年11月28日のすべての写真と動画を見る →</small>
+              </div>
+            </div>
           </div>
         </div>
 
