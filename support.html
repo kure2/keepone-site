@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/png" href="favicon.png" />
   <title>技术支持 / Support — 留一张 KeepOne</title>
   <style>
     :root { --bg: #F7F5F0; --surface: #FFFFFF; --accent: #145946; --text: #1E2522; --muted: #5B6661; --border: rgba(20,89,70,0.12); }
@@ -20,6 +19,11 @@
     h2 { font-size: 16.5px; color: var(--accent); margin-bottom: 8px; }
     p { font-size: 14.5px; color: var(--muted); }
     .mail-btn { display: inline-block; margin-top: 12px; padding: 11px 20px; border-radius: 12px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+    .btn-row .mail-btn { margin-top: 0; }
+    .alt-btn { display: inline-block; padding: 10px 16px; border-radius: 12px; background: rgba(20,89,70,0.08); color: var(--accent); text-decoration: none; font-weight: 600; font-size: 13.5px; }
+    .alt-links { margin-top: 10px; font-size: 13px; color: var(--muted); }
+    .alt-links a { color: var(--accent); text-decoration: none; font-weight: 600; }
     [data-lang] { display: none; }
     body.lang-zh [data-lang="zh"], body.lang-en [data-lang="en"], body.lang-ja [data-lang="ja"] { display: block; }
   </style>
@@ -37,7 +41,15 @@
 
     <div data-lang="zh">
       <h1>技术支持与常见问题</h1>
-      <div class="card"><h2>联系开发者</h2><p>如遇购买恢复、相册扫描、桌面小组件或本地模型下载问题，欢迎发送邮件联系我们（通常 24 小时内回复）：</p><a class="mail-btn" href="mailto:reindeer0826@gmail.com?subject=KeepOne%20Support">发送支持邮件：reindeer0826@gmail.com</a></div>
+      <div class="card">
+        <h2>在线提交反馈与联系开发者</h2>
+        <p>如遇购买恢复、相册扫描、桌面小组件或本地模型下载问题，推荐直接使用在线反馈表单（免登录、支持匿名与上传界面截图）：</p>
+        <div class="btn-row">
+          <a class="mail-btn" href="https://wj.qq.com/s2/28924135/8k4p/" target="_blank" rel="noopener noreferrer">打开中文反馈表单（腾讯问卷）</a>
+          <a class="alt-btn" href="mailto:reindeer0826@gmail.com?subject=KeepOne%20Support">备用邮箱：reindeer0826@gmail.com</a>
+        </div>
+        <p class="alt-links">其他语言表单：<a href="https://tally.so/r/peBRo8" target="_blank" rel="noopener noreferrer">English Form</a> · <a href="https://tally.so/r/0V61eB" target="_blank" rel="noopener noreferrer">日本語フォーム</a></p>
+      </div>
       <div class="card"><h2>误删的照片如何恢复？</h2><p>留一张删除的所有照片与视频都会先移入系统「照片 &gt; 最近删除」相簿，30 天内可随时一键恢复。</p></div>
       <div class="card"><h2>如何取消订阅或恢复已购 Pro？</h2><p>取消订阅：打开 iPhone「设置 &gt; Apple ID &gt; 订阅 &gt; 留一张」。换机恢复：在应用内点击「设置 &gt; 升级 Pro &gt; 恢复购买」即可同步同 Apple ID 下的订阅或终身买断权益。</p></div>
       <div class="card"><h2>本地 CLIP 模型会上传我的照片吗？</h2><p>绝不上传。模型文件下载后完全编译运行在 iPhone 本机 Neural Engine 上，开启飞行模式也能照常语义找图，随时可在应用内一键删除释放空间。</p></div>
@@ -46,7 +58,15 @@
 
     <div data-lang="en">
       <h1>Support &amp; FAQ</h1>
-      <div class="card"><h2>Contact Support</h2><p>Need help with purchases, photo scanning, the Memories widget, or local CLIP search? Email us anytime (we typically reply within 24 hours):</p><a class="mail-btn" href="mailto:reindeer0826@gmail.com?subject=KeepOne%20Support">Email reindeer0826@gmail.com</a></div>
+      <div class="card">
+        <h2>Submit Feedback &amp; Contact Support</h2>
+        <p>Need help with purchases, photo scanning, the Memories widget, or local CLIP search? Submit our quick web form (no login required, anonymous submission &amp; screenshot upload supported):</p>
+        <div class="btn-row">
+          <a class="mail-btn" href="https://tally.so/r/peBRo8" target="_blank" rel="noopener noreferrer">Open English Feedback Form</a>
+          <a class="alt-btn" href="mailto:reindeer0826@gmail.com?subject=KeepOne%20Support">Fallback Email: reindeer0826@gmail.com</a>
+        </div>
+        <p class="alt-links">Other languages: <a href="https://tally.so/r/0V61eB" target="_blank" rel="noopener noreferrer">日本語フォーム</a> · <a href="https://wj.qq.com/s2/28924135/8k4p/" target="_blank" rel="noopener noreferrer">中文表单（腾讯问卷）</a></p>
+      </div>
       <div class="card"><h2>Can I recover deleted photos or videos?</h2><p>Yes. Every deletion goes through Apple's system confirmation and moves items to Apple Photos &gt; Recently Deleted for 30 days.</p></div>
       <div class="card"><h2>How do I cancel a trial/subscription or restore Pro?</h2><p>To cancel: iPhone Settings &gt; Apple ID &gt; Subscriptions &gt; KeepOne. To restore on a new device: open KeepOne &gt; Settings &gt; KeepOne Pro &gt; Restore Purchases.</p></div>
       <div class="card"><h2>Does Local CLIP upload my photos?</h2><p>Never. Once downloaded, the CoreML model compiles and runs 100% locally on your iPhone's Neural Engine — even in Airplane Mode — and can be deleted in one tap anytime.</p></div>
@@ -55,7 +75,15 @@
 
     <div data-lang="ja">
       <h1>サポート・よくある質問</h1>
-      <div class="card"><h2>お問い合わせ</h2><p>ご購入の復元、写真スキャン、ウィジェット、オフライン検索に関するご質問はメールにてお気軽にご連絡ください（通常24時間以内に返信いたします）：</p><a class="mail-btn" href="mailto:reindeer0826@gmail.com?subject=KeepOne%20Support">メールで問い合わせ：reindeer0826@gmail.com</a></div>
+      <div class="card">
+        <h2>ご意見・お問い合わせ</h2>
+        <p>ご購入の復元、写真スキャン、ウィジェット、オフライン検索に関するご質問や不具合報告は、オンラインフォームからお気軽にご連絡ください（ログイン不要・匿名送信およびスクリーンショット添付に対応）：</p>
+        <div class="btn-row">
+          <a class="mail-btn" href="https://tally.so/r/0V61eB" target="_blank" rel="noopener noreferrer">日本語フィードバックフォームを開く</a>
+          <a class="alt-btn" href="mailto:reindeer0826@gmail.com?subject=KeepOne%20Support">予備メール：reindeer0826@gmail.com</a>
+        </div>
+        <p class="alt-links">他言語フォーム：<a href="https://tally.so/r/peBRo8" target="_blank" rel="noopener noreferrer">English Form</a> · <a href="https://wj.qq.com/s2/28924135/8k4p/" target="_blank" rel="noopener noreferrer">中文表单（腾讯问卷）</a></p>
+      </div>
       <div class="card"><h2>削除した写真は復元できますか？</h2><p>はい。削除した写真・動画はiOS標準の「写真 &gt; 最近削除した項目」に30日間保管され、いつでも復元できます。</p></div>
       <div class="card"><h2>無料体験・サブスクの解約や購入復元方法</h2><p>解約は「設定 &gt; Apple ID &gt; サブスクリプション &gt; KeepOne」から行えます。機種変更時はアプリ内「設定 &gt; 購入を復元」をタップしてください。</p></div>
       <div class="card"><h2>ローカルCLIP検索で写真は送信されますか？</h2><p>一切送信されません。モデル取得後は機内モードでもiPhone内のNeural Engineのみで完結して動作し、いつでも削除可能です。</p></div>
