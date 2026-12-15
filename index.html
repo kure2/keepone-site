@@ -1,16 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
-  <title>留一张 KeepOne — 100% 纯本地 iPhone 相册整理、视频压缩与离线找图</title>
-  <meta name="description" content="留一张 (KeepOne) 是一款 100% 在 iPhone 本机离线运行的相册整理工具：纯本地处理、不舍得删的视频同屏画质压缩、自定义本地搜索与相似度阈值、AI 自然语言离线找图、回忆往年今日、4×2 桌面小组件与一键回到那天。" />
-  <meta property="og:title" content="留一张 KeepOne — 100% 纯本地 iPhone 相册整理与视频压缩" />
-  <meta property="og:description" content="零云端上传、不舍得删的视频可同屏对比压缩、自定义相似度阈值、AI 自然语言离线搜图、往年今日 4×2 小组件与一键回到那天。" />
+  <title>KeepOne — 100% Offline iPhone Photo Cleaner, 4K Video Compressor &amp; Memories Widget</title>
+  <meta name="description" content="KeepOne is a 100% on-device iPhone photo organizer and memories companion: zero cloud uploads, side-by-side 4K HEVC video compression, adjustable duplicate cleanup, offline CLIP + OCR search, sensitive ID Face ID guard, and a free 4×2 On This Day widget." />
+  <meta property="og:site_name" content="KeepOne" />
+  <meta property="og:title" content="KeepOne — 100% Offline iPhone Photo Cleaner &amp; Memories Widget" />
+  <meta property="og:description" content="Zero cloud, zero ads, no $9.99/week traps. Relive On This Day memories (free 4×2 widget), clean burst duplicates, and shrink 4K videos side-by-side on-device. Lifetime option available." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://getkeepone.com/" />
+  <meta property="og:image" content="https://getkeepone.com/assets/og_en_1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KeepOne — 100% Offline iPhone Photo Cleaner &amp; Memories Widget" />
+  <meta name="twitter:description" content="Zero cloud, zero ads. Free 4×2 On This Day widget, preview-first HEVC 4K video compression, local CLIP + OCR search &amp; Face ID ID guard. $9.99/yr or $19.99 Lifetime." />
+  <meta name="twitter:image" content="https://getkeepone.com/assets/og_en_1200x630.png" />
   <style>
     :root {
       --bg: #F7F5F0;
@@ -1142,7 +1150,7 @@
     }
   </style>
 </head>
-<body class="lang-zh">
+<body class="lang-en">
   <div class="topbar">
     <div class="container">
       <header>
@@ -1727,8 +1735,8 @@
           <h3 data-lang="ja">KeepOne Pro</h3>
           <div class="price-amount">
             <span data-lang="zh">年付（含 3 天试用） / 终身买断</span>
-            <span data-lang="en">Annual (3-Day Trial) / Lifetime</span>
-            <span data-lang="ja">年額（3日体験付） / 買い切り</span>
+            <span data-lang="en">$9.99/yr · $19.99 Lifetime</span>
+            <span data-lang="ja">年額 ¥1,500 · 買い切り ¥2,500</span>
           </div>
           <p class="price-sub" data-lang="zh">一次买断永久解锁，具体币种价格以 App Store 实时展示为准</p>
           <p class="price-sub" data-lang="en">Pay once to keep forever, or try Annual free for 3 days. Local pricing shown in App Store.</p>
@@ -1850,10 +1858,17 @@
       screen.addEventListener('click', () => openLightbox(img.src, img.alt));
     });
 
+    const pageTitles = {
+      zh: '留一张 KeepOne — 100% 纯本地 iPhone 相册整理、视频压缩与往年回忆',
+      en: 'KeepOne — 100% Offline iPhone Photo Cleaner, 4K Video Compressor & Memories Widget',
+      ja: 'KeepOne — 100%オフラインのiPhone写真整理・動画圧縮＆思い出ウィジェット'
+    };
+
     function setLang(l) {
       currentLang = l;
       document.body.className = 'lang-' + l;
       document.documentElement.lang = l === 'zh' ? 'zh-Hans' : (l === 'ja' ? 'ja' : 'en');
+      document.title = pageTitles[l] || pageTitles.en;
       ['zh', 'en', 'ja'].forEach(k => {
         const btn = document.getElementById('btn-' + k);
         if (btn) btn.classList.toggle('active', k === l);
