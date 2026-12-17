@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <title>技术支持 / Support — 余度 SpareDay</title>
+  <style>
+    :root { --bg: #F7F5F0; --surface: #FFFFFF; --accent: #145946; --text: #1E2522; --muted: #5B6661; --border: rgba(20,89,70,0.12); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .container { max-width: 780px; margin: 0 auto; padding: 24px 20px 60px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    a.back { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .lang-switch { display: inline-flex; gap: 4px; background: rgba(20,89,70,0.08); padding: 3px; border-radius: 999px; }
+    .lang-switch button { border: 0; background: transparent; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .lang-switch button.active { background: var(--accent); color: #fff; }
+    h1 { font-size: 28px; margin-bottom: 18px; }
+    .card { background: var(--surface); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; border: 1px solid rgba(0,0,0,0.04); }
+    h2 { font-size: 16.5px; color: var(--accent); margin-bottom: 8px; }
+    p { font-size: 14.5px; color: var(--muted); }
+    a { color: var(--accent); }
+    .mail-btn { display: inline-block; margin-top: 12px; padding: 11px 20px; border-radius: 12px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; }
+    [data-lang] { display: none; }
+    body.lang-zh [data-lang="zh"], body.lang-en [data-lang="en"], body.lang-ja [data-lang="ja"] { display: block; }
+  </style>
+</head>
+<body class="lang-zh">
+  <div class="container">
+    <header>
+      <a class="back" href="privacy.html">← 余度 SpareDay · 隐私政策</a>
+      <div class="lang-switch">
+        <button onclick="setLang('zh')" id="btn-zh" class="active">中文</button>
+        <button onclick="setLang('en')" id="btn-en">EN</button>
+        <button onclick="setLang('ja')" id="btn-ja">日本語</button>
+      </div>
+    </header>
+
+    <div data-lang="zh">
+      <h1>技术支持与常见问题</h1>
+      <div class="card">
+        <h2>联系开发者</h2>
+        <p>如遇订阅恢复、iCloud 多设备同步、JSON/CSV 备份恢复、小票识别或 Apple Watch 协同问题，欢迎随时发送邮件至支持邮箱（请尽量附上机型与系统版本）：</p>
+        <a class="mail-btn" href="mailto:reindeer0826@gmail.com?subject=SpareDay%20Support">发送支持邮件：reindeer0826@gmail.com</a>
+      </div>
+      <div class="card"><h2>什么是「今日可用余度」和「本月余度」？</h2><p>「余度」在每月预算中先扣除固定账单和储蓄目标，再把剩余可支配预算均分到每一天。昨天省下的会自动滚存到今天；「本月余度」则展示当前全月剩余可支配总额，方便在做大件消费前衡量整体余地。</p></div>
+      <div class="card"><h2>如何取消订阅或在新设备上恢复 Pro？</h2><p>取消订阅：打开苹果设备「设置 &gt; Apple ID &gt; 订阅 &gt; 余度」。换机恢复：在应用「设置 &gt; 恢复购买」中一键同步同一 Apple ID 下的年度会员或终身买断权益，并支持家人共享。</p></div>
+      <div class="card"><h2>数据保存在哪里，更换手机怎么迁移？</h2><p>免费版账单保存在本机，可随时在「设置 &gt; 导出完整备份」生成 JSON 文件或 CSV 表格；开通 Pro 并开启 iCloud 同步后，iPhone、iPad、Mac 与 Apple Watch 会自动通过你的个人 iCloud 安全同步。</p></div>
+      <div class="card"><h2>怎么在一句话里同时记多笔账，或配置自定义分类？</h2><p>直接在首页速记栏输入“香蕉20 橘子10”或语音口述，系统会自动拆分为多笔草稿确认；在「设置 &gt; 记账分类管理」中新增自定义分类时，还可以选填关联匹配词（如玫瑰、康乃馨），不填也会随历史记账自动越用越准。</p></div>
+    </div>
+
+    <div data-lang="en">
+      <h1>Support &amp; FAQ</h1>
+      <div class="card">
+        <h2>Contact Developer</h2>
+        <p>Need help with Pro restore, iCloud multi-device sync, JSON/CSV backup, receipt OCR, or Apple Watch sync? Email us anytime (please include your device and OS version if reporting a bug):</p>
+        <a class="mail-btn" href="mailto:reindeer0826@gmail.com?subject=SpareDay%20Support">Email Support: reindeer0826@gmail.com</a>
+      </div>
+      <div class="card"><h2>What are "Today Safe-to-Spend" and "Monthly Left"?</h2><p>SpareDay sets aside fixed bills and your savings goal first, then splits the remaining monthly budget evenly into daily allowances. Unspent allowance rolls over automatically, while "Monthly Left" shows your remaining monthly pool at a glance before any major purchase.</p></div>
+      <div class="card"><h2>How do I cancel a trial/subscription or restore Pro?</h2><p>To cancel: Device Settings &gt; Apple ID &gt; Subscriptions &gt; SpareDay (or tap Manage Subscription in Settings). To restore on a new device or Family Sharing account: open SpareDay &gt; Settings &gt; Restore Purchases.</p></div>
+      <div class="card"><h2>Where is my data stored and how do I back it up?</h2><p>Free ledgers stay strictly on your device and can be exported anytime as full JSON backups or CSV spreadsheets. SpareDay Pro adds automatic private CloudKit sync across your iPhone, iPad, Mac, and Apple Watch.</p></div>
+      <div class="card"><h2>How do multi-item quick entry and custom categories work?</h2><p>Type or speak multiple items together (e.g. "coffee $5 lunch $15") to review and log them at once. Under Settings &gt; Categories, you can add optional matching keywords to any custom category, and SpareDay also learns from your past entries automatically.</p></div>
+    </div>
+
+    <div data-lang="ja">
+      <h1>サポート・よくある質問</h1>
+      <div class="card">
+        <h2>開発者へのお問い合わせ</h2>
+        <p>購入の復元、iCloud同期、JSON/CSVバックアップ、レシートOCR、Apple Watch連携などに関するご質問は、以下のメールアドレスまでご連絡ください（端末名とOSバージョンをお知らせいただくとスムーズです）：</p>
+        <a class="mail-btn" href="mailto:reindeer0826@gmail.com?subject=SpareDay%20Support">サポートメール：reindeer0826@gmail.com</a>
+      </div>
+      <div class="card"><h2>「今日の余度」と「今月の残枠」の違いは？</h2><p>月間予算から固定費と貯蓄目標を先に確保した上で、残りの自由予算を1日あたりの枠に自動配分します。使わなかった分は翌日に繰り越され、「今月の残枠」で大きな買い物前の月間残高も一目で確認できます。</p></div>
+      <div class="card"><h2>無料トライアル・サブスクの解約や復元方法</h2><p>解約は端末の「設定 &gt; Apple ID &gt; サブスクリプション &gt; SpareDay」またはアプリ内「サブスクリプションを管理」から行えます。機種変更時は「設定 &gt; 購入を復元」をタップしてください（ファミリー共有対応）。</p></div>
+      <div class="card"><h2>データの保存先とバックアップ方法</h2><p>無料版のデータはお使いの端末内に保存され、「設定 &gt; 完全バックアップを書き出す」からJSONおよびCSV形式でいつでも書き出せます。SpareDay Proでは個人のiCloud経由でiPhone・iPad・Mac・Watchが自動同期されます。</p></div>
+      <div class="card"><h2>複数項目のまとめ入力やカスタム分類のコツ</h2><p>「コーヒー 450円 ランチ 1200円」のようにスペース区切りで入力すると複数の記録をまとめて確認できます。設定のカテゴリ編集で関連キーワードを追加したり、過去記録からの自動学習でカスタム分類の精度が向上します。</p></div>
+    </div>
+  </div>
+  <script>
+    function setLang(l) {
+      document.body.className = 'lang-' + l;
+      ['zh', 'en', 'ja'].forEach(k => document.getElementById('btn-' + k).classList.toggle('active', k === l));
+      localStorage.setItem('spareday_lang', l);
+    }
+    (function initLang() {
+      const saved = localStorage.getItem('spareday_lang');
+      if (saved && ['zh','en','ja'].includes(saved)) return setLang(saved);
+      const nav = (navigator.language || 'zh').toLowerCase();
+      if (nav.startsWith('ja')) setLang('ja');
+      else if (nav.startsWith('zh')) setLang('zh');
+      else setLang('en');
+    })();
+  </script>
+</body>
+</html>

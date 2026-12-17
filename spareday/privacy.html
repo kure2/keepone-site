@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <title>隐私政策 / Privacy Policy — 余度 SpareDay</title>
+  <style>
+    :root { --bg: #F7F5F0; --surface: #FFFFFF; --accent: #145946; --text: #1E2522; --muted: #5B6661; --border: rgba(20,89,70,0.12); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .container { max-width: 780px; margin: 0 auto; padding: 24px 20px 60px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    a.back { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .lang-switch { display: inline-flex; gap: 4px; background: rgba(20,89,70,0.08); padding: 3px; border-radius: 999px; }
+    .lang-switch button { border: 0; background: transparent; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .lang-switch button.active { background: var(--accent); color: #fff; }
+    h1 { font-size: 28px; margin-bottom: 6px; }
+    .updated { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    section { background: var(--surface); border-radius: 16px; padding: 20px 22px; margin-bottom: 14px; border: 1px solid rgba(0,0,0,0.04); }
+    h2 { font-size: 17px; color: var(--accent); margin-bottom: 8px; }
+    p { font-size: 14.5px; color: var(--muted); }
+    a { color: var(--accent); }
+    [data-lang] { display: none; }
+    body.lang-zh [data-lang="zh"], body.lang-en [data-lang="en"], body.lang-ja [data-lang="ja"] { display: block; }
+  </style>
+</head>
+<body class="lang-zh">
+  <div class="container">
+    <header>
+      <a class="back" href="support.html">余度 SpareDay · 技术支持</a>
+      <div class="lang-switch">
+        <button onclick="setLang('zh')" id="btn-zh" class="active">中文</button>
+        <button onclick="setLang('en')" id="btn-en">EN</button>
+        <button onclick="setLang('ja')" id="btn-ja">日本語</button>
+      </div>
+    </header>
+
+    <div data-lang="zh">
+      <h1>《余度》隐私政策</h1>
+      <p class="updated">生效与更新日期：2026 年 12 月 17 日</p>
+      <section><h2>1. 核心隐私承诺</h2><p>“余度”（SpareDay）是一款以本机隐私为核心的日常预算与消费记账应用（支持 iPhone、iPad、Mac 与 Apple Watch）。我们不要求注册第三方账号，不设置开发者自建服务器，不出售或出租任何数据，也未集成任何第三方广告、统计分析或跨应用追踪 SDK。</p></section>
+      <section><h2>2. 本机数据与个人 iCloud 同步</h2><p>你的消费记录、分类标签、预算设置、固定账单、生活习惯打卡、净资产快照及快捷按钮均默认保存在设备私有沙盒（SwiftData、UserDefaults 与本地 App Group 容器）中。若你开通余度 Pro 并保持系统「iCloud 云同步」开启，相关账单数据仅会通过 Apple 提供的个人 iCloud（CloudKit 私有数据库）在你自己的 Apple 设备之间加密同步，开发者无法读取或访问你的 iCloud 数据。你可随时在应用内导出完整 JSON 备份或 CSV 表格，或在设置中关闭同步。</p></section>
+      <section><h2>3. 相机与相册权限（小票与账单识图）</h2><p>仅当你主动点击拍照扫描或选取账单截图时，应用才会申请相机（NSCameraUsageDescription）或照片图库权限（NSPhotoLibraryUsageDescription）。所有文字识别与金额提取均调用 Apple 原生 VisionKit / Vision 框架在设备本机离线完成，图片与小票明细绝不会上传至开发者或第三方服务器。你可随时在系统设置中修改或撤销权限。</p></section>
+      <section><h2>4. 麦克风与语音识别（语音速记）</h2><p>仅当你主动使用语音记账或语音提问功能时，应用才会申请麦克风（NSMicrophoneUsageDescription）与语音识别权限（NSSpeechRecognitionUsageDescription），用于将口述内容转为文本以便自动拆分记账或查询。语音流交由系统语音识别框架处理，应用自身不录制、留存或向开发者上传音频文件。</p></section>
+      <section><h2>5. 本机离线智能引擎与开源声明</h2><p>余度内置的自动归类、自然语言查账与「问余度」总结功能均在设备本地运行（包含内置离线中文语义模型 BAAI/bge-small-zh-v1.5，基于 MIT 开源协议；以及 Apple NaturalLanguage 与设备端 FoundationModels）。你的记账内容与问答文本不会发送至开发者或外部大模型 API。</p></section>
+      <section><h2>6. 公共参考汇率获取</h2><p>当你需要更新多币种公共参考汇率时，应用仅向公共只读汇率服务（api.frankfurter.app）发起匿名标准币种汇率表请求，请求中不包含任何账单金额、备注、设备标识符或个人信息；你也可以完全使用离线自定义汇率。</p></section>
+      <section><h2>7. 订阅、内购与使用条款</h2><p>余度 Pro 年度会员（含合规免费试用）与终身买断交易全部通过 Apple App Store（StoreKit 2）直接安全处理，我们无法获取你的银行卡或支付账号信息。使用条款遵循 Apple 标准最终用户许可协议 EULA（<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">查看标准 EULA</a>）。</p></section>
+      <section><h2>8. 隐私联系与数据控制</h2><p>由于免费版所有账本仅存于你的本机、Pro 云同步仅存于你的个人 iCloud 账户，卸载应用或关闭清除 iCloud 数据即可彻底删除全部数据。如对本隐私政策有任何疑问，请通过 <a href="support.html">技术支持页面</a> 或发送邮件至 <a href="mailto:reindeer0826@gmail.com">reindeer0826@gmail.com</a> 联系我们。</p></section>
+    </div>
+
+    <div data-lang="en">
+      <h1>SpareDay Privacy Policy</h1>
+      <p class="updated">Effective &amp; Last Updated: December 17, 2026</p>
+      <section><h2>1. Core Privacy Commitment</h2><p>SpareDay is a privacy-first daily Safe-to-Spend budget and expense tracker for iPhone, iPad, Mac, and Apple Watch. We require no third-party account sign-up, operate no developer backend server, never sell or rent your data, and integrate zero third-party advertising, analytics, or cross-app tracking SDKs.</p></section>
+      <section><h2>2. On-Device Storage &amp; Personal iCloud Sync</h2><p>Your expenses, categories, budgets, recurring bills, habit check-ins, net worth snapshots, and quick presets are stored locally inside your device's private sandbox (SwiftData, UserDefaults, and private App Group container). If you upgrade to SpareDay Pro with iCloud Sync enabled, your data syncs exclusively across your own devices using Apple's private CloudKit database under your Apple ID; the developer has zero access to your iCloud data. You can export full JSON backups or CSV spreadsheets anytime.</p></section>
+      <section><h2>3. Camera &amp; Photo Library (Receipt OCR)</h2><p>Camera (NSCameraUsageDescription) and Photo Library (NSPhotoLibraryUsageDescription) permissions are requested only when you choose to scan paper receipts or import payment screenshots. Text and amount extraction runs 100% offline on your device via Apple VisionKit and Vision frameworks. Receipt images are never uploaded to our servers or third parties.</p></section>
+      <section><h2>4. Microphone &amp; Speech Recognition (Voice Entry)</h2><p>Microphone (NSMicrophoneUsageDescription) and Speech Recognition (NSSpeechRecognitionUsageDescription) permissions are used strictly when you invoke voice quick-entry or voice search to transcribe spoken amounts and notes into text. Audio is handled by Apple's system Speech framework; SpareDay never records, stores, or uploads audio recordings to developer servers.</p></section>
+      <section><h2>5. On-Device Intelligence &amp; Open-Source Notice</h2><p>Auto-categorization, natural-language expense search, and "Ask SpareDay" insights run locally on your device using Apple NaturalLanguage, on-device FoundationModels (on supported devices), and a bundled offline Chinese semantic embedding model (BAAI/bge-small-zh-v1.5, MIT License). Your financial queries are never sent to external cloud LLM APIs.</p></section>
+      <section><h2>6. Public Reference Exchange Rates</h2><p>When refreshing multi-currency rates, SpareDay fetches only anonymous public reference exchange rates from Frankfurter (api.frankfurter.app). Zero expense records, amounts, notes, or device identifiers are ever included, and you can also enter custom offline FX rates anytime.</p></section>
+      <section><h2>7. In-App Purchases &amp; Terms of Use</h2><p>All SpareDay Pro annual subscriptions and lifetime purchases are processed directly by Apple via StoreKit 2. We never see or store your payment credentials. Terms of Use follow Apple's Standard EULA (<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">View Standard EULA</a>).</p></section>
+      <section><h2>8. Your Control &amp; Contact</h2><p>Because all ledger records stay on your device and in your personal iCloud container, you retain complete ownership of your data. Questions or privacy requests? Visit our <a href="support.html">Support page</a> or email <a href="mailto:reindeer0826@gmail.com">reindeer0826@gmail.com</a>.</p></section>
+    </div>
+
+    <div data-lang="ja">
+      <h1>SpareDay プライバシーポリシー</h1>
+      <p class="updated">発効・最終更新日：2026年12月17日</p>
+      <section><h2>1. 基本方針</h2><p>SpareDay（余度）は、iPhone・iPad・Mac・Apple Watch向けのプライバシー重視の家計・予算トラッカーです。独自のアカウント登録は不要で、開発者側のサーバーを保持せず、広告SDK・行動計測・クロスアプリトラッキングSDKを一切組み込んでいません。</p></section>
+      <section><h2>2. 端末内保存と個人のiCloud同期</h2><p>支出記録、カテゴリ、予算設定、固定費、習慣ログ、純資産スナップショット、クイックプリセットはすべて端末内の安全なサンドボックス（SwiftData・UserDefaults・専用App Group）に保存されます。SpareDay ProでiCloud同期を有効にした場合のみ、Apple ID紐付きのCloudKitプライベートデータベース経由でお使いのApple端末間でのみ同期され、開発者がデータにアクセスすることはできません。JSONバックアップやCSV出力もいつでも可能です。</p></section>
+      <section><h2>3. カメラ・写真ライブラリ（レシート読み取り）</h2><p>カメラおよび写真ライブラリへのアクセスは、レシート撮影や決済スクリーンショットの取り込みをユーザーが操作した時のみ要求されます。すべての文字・金額抽出はApple純正VisionKit / Visionにより端末内でオフライン処理され、画像が外部へ送信されることはありません。</p></section>
+      <section><h2>4. マイク・音声認識（音声クイック入力）</h2><p>マイクおよび音声認識権限は、音声による支出入力や質問機能を使用する際の発話テキスト変換のみに利用されます。音声データはAppleのシステム音声認識フレームワークで処理され、開発者サーバーへ録音・送信されることはありません。</p></section>
+      <section><h2>5. 端末内インテリジェンスとオープンソース表記</h2><p>自動カテゴリ分類、自然言語検索、「余度に質問」機能は、Apple NaturalLanguage・端末内FoundationModels・同梱のオフライン中国語モデル（BAAI/bge-small-zh-v1.5、MITライセンス）を用いて端末内で完結します。家計データが外部クラウドAIに送信されることはありません。</p></section>
+      <section><h2>6. 公開参考為替レート</h2><p>多通貨レートの更新時は、公開API（api.frankfurter.app）から匿名の基準為替レート表のみを取得します。支出データや端末識別子は一切送信されず、オフラインの手動レート設定も利用できます。</p></section>
+      <section><h2>7. アプリ内課金・利用規約</h2><p>年間サブスクリプションおよび買い切り購入はすべてApple App Store（StoreKit 2）を通じて処理され、決済情報は当方に提供されません。利用規約はApple標準EULA（<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">標準EULAを表示</a>）に準拠します。</p></section>
+      <section><h2>8. お問い合わせ</h2><p>ご質問やプライバシーに関するご連絡は、<a href="support.html">サポートページ</a> または <a href="mailto:reindeer0826@gmail.com">reindeer0826@gmail.com</a> までお気軽にご連絡ください。</p></section>
+    </div>
+  </div>
+  <script>
+    function setLang(l) {
+      document.body.className = 'lang-' + l;
+      ['zh', 'en', 'ja'].forEach(k => document.getElementById('btn-' + k).classList.toggle('active', k === l));
+      localStorage.setItem('spareday_lang', l);
+    }
+    (function initLang() {
+      const saved = localStorage.getItem('spareday_lang');
+      if (saved && ['zh','en','ja'].includes(saved)) return setLang(saved);
+      const nav = (navigator.language || 'zh').toLowerCase();
+      if (nav.startsWith('ja')) setLang('ja');
+      else if (nav.startsWith('zh')) setLang('zh');
+      else setLang('en');
+    })();
+  </script>
+</body>
+</html>
